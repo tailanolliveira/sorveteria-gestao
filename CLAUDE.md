@@ -1,9 +1,9 @@
-# CLAUDE.md — Gestão de Sorveteria
+# CLAUDE.md — Gestão da Sorveteria Sartori
 
 Leia antes de qualquer tarefa.
 
 ## Produto
-Programa de gestão para uma pequena sorveteria. Projeto independente (não tem relação com o software da Engebon).
+Programa de gestão da **Sorveteria Sartori** (pequena sorveteria). Projeto independente (não tem relação com o software da Engebon).
 
 ## Regras de negócio
 - Não há distinção entre dono e funcionário: quem cobre o dono no dia é o **responsável do caixa** e tem acesso a tudo. O nome dele é informado ao abrir o caixa.
@@ -24,5 +24,5 @@ Programa de gestão para uma pequena sorveteria. Projeto independente (não tem 
 
 ## Convenções
 - Interface em português (Brasil); moeda `R$ 1.234,56`; decimal com vírgula.
-- Layout/identidade visual: em definição, será refinado com o dono do projeto.
+- Identidade visual: logo em `logo.png`; cores amarelo `#ffd60a` (fundo do cabeçalho), azul `#1b75bc` (ações/destaques) e branco. Variáveis em `src/style.css`. Refinar com o dono conforme feedback.
 - Commits pequenos e descritivos. Decisões novas de negócio entram neste arquivo.
