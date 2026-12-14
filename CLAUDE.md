@@ -1,0 +1,28 @@
+# CLAUDE.md — Gestão de Sorveteria
+
+Leia antes de qualquer tarefa.
+
+## Produto
+Programa de gestão para uma pequena sorveteria. Projeto independente (não tem relação com o software da Engebon).
+
+## Regras de negócio
+- Não há distinção entre dono e funcionário: quem cobre o dono no dia é o **responsável do caixa** e tem acesso a tudo. O nome dele é informado ao abrir o caixa.
+- Só é possível vender com o **caixa aberto**.
+- Formas de pagamento: dinheiro (com troco), Pix, cartão de crédito, cartão de débito.
+- Produtos podem ser: unidade, por peso (açaí/kg) ou com escolha de sabores (ex.: casquinha de 2 bolas).
+- Valores guardados em **centavos** (inteiros) para evitar erro de arredondamento.
+
+## Roadmap
+1. **PDV** (atual): venda, caixa (abertura/fechamento), cardápio, vendas do dia.
+2. Estoque de insumos com alerta de baixa.
+3. Receitas e custo por sabor/porção.
+4. Relatórios (mais vendidos, faturamento por período).
+
+## Stack
+- App web estático (HTML/CSS/JS puro, sem build), instalável como PWA, funciona offline.
+- Dados no `localStorage` do aparelho (protótipo). Ao precisar de vários aparelhos, migrar para backend + banco.
+
+## Convenções
+- Interface em português (Brasil); moeda `R$ 1.234,56`; decimal com vírgula.
+- Layout/identidade visual: em definição, será refinado com o dono do projeto.
+- Commits pequenos e descritivos. Decisões novas de negócio entram neste arquivo.

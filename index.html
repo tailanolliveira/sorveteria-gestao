@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorveteria — PDV</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#e8478b">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🍦 Sorveteria</div>
+  <nav id="nav"></nav>
+  <div id="status" class="status"></div>
+</header>
+<main id="app"></main>
+<div id="modal-root"></div>
+<script src="src/app.js"></script>
+<script>if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
