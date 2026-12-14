@@ -13,10 +13,10 @@ const FORMAS = {dinheiro:'Dinheiro', pix:'Pix', credito:'Crédito', debito:'Déb
 const KEY = 'sorveteria-pdv-v2';
 const seed = () => ({
   produtos: [
-    {id:uid(), cat:'Copos', nome:'Copo 300 ml', preco:2500, tipo:'complementos', max:3},
-    {id:uid(), cat:'Copos', nome:'Copo 400 ml', preco:3000, tipo:'complementos', max:3},
-    {id:uid(), cat:'Especiais', nome:'Barca', preco:6000, tipo:'complementos', max:4},
-    {id:uid(), cat:'Especiais', nome:'Roleta', preco:6000, tipo:'complementos', max:4},
+    {id:uid(), cat:'Açaí', nome:'Açaí 300 ml', preco:2500, tipo:'complementos', max:3},
+    {id:uid(), cat:'Açaí', nome:'Açaí 400 ml', preco:3000, tipo:'complementos', max:3},
+    {id:uid(), cat:'Açaí', nome:'Barca de açaí', preco:6000, tipo:'complementos', max:4},
+    {id:uid(), cat:'Açaí', nome:'Roleta de açaí', preco:6000, tipo:'complementos', max:4},
   ],
   sabores: [],
   complementos: ['Amendoim','Confete (M&M\'s)','Granola','Bis','Negresco','Paçoca','Ovomaltine','Leite em pó','Creme de morango','Creme de leitinho','Creme de bombom','Morango','Banana','Uva','Mousse de maracujá','Mousse de morango','Nutella','Brigadeiro','Doce de leite','Leite condensado'].map(n => ({id:uid(), nome:n, ativo:true})),

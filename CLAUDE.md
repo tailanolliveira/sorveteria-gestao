@@ -10,7 +10,8 @@ Programa de gestão da **Sorveteria Sartori** (pequena sorveteria). Projeto inde
 - Só é possível vender com o **caixa aberto**.
 - Formas de pagamento: dinheiro (com troco), Pix, cartão de crédito, cartão de débito.
 - Produtos podem ser: unidade, por peso (kg), com escolha de sabores ou **com complementos (até N)**.
-- Cardápio real (do dono): Copo 300 ml R$ 25,00 e Copo 400 ml R$ 30,00 (até 3 complementos); Barca R$ 60,00 e Roleta R$ 60,00 (4 adicionais). 20 complementos disponíveis, todos sem custo extra até o limite. Preço de complemento além do limite: **a definir**. Escolher menos que o limite é permitido.
+- **Cardápio de açaí** (do dono): Açaí 300 ml R$ 25,00 e Açaí 400 ml R$ 30,00 (até 3 complementos); Barca R$ 60,00 e Roleta R$ 60,00 (4 adicionais). 20 complementos disponíveis, sem custo extra até o limite; escolher menos que o limite é permitido.
+- Pendências do cardápio: (1) valor do complemento além do limite — **por ora não é permitido**, o dono decide depois; (2) como funcionam Barca e Roleta — **a definir**; (3) demais produtos (casquinha, picolé, milkshake, outros) — o dono vai trazer uma lista.
 - Valores guardados em **centavos** (inteiros) para evitar erro de arredondamento.
 
 ## Roadmap
