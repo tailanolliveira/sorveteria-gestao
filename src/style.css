@@ -66,3 +66,8 @@ td.r,th.r{text-align:right}
 .cancel{text-decoration:line-through;opacity:.5}
 .h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
 .h2 h2{margin:0}
+/* Marca d'água da logo */
+body::before{content:"";position:fixed;inset:0;background:url("../logo.png") center 60%/min(65vmin,520px) no-repeat;opacity:.09;pointer-events:none;z-index:0}
+.top,main{position:relative;z-index:1}
+.top{position:sticky}
+.card,.prod,.kpi{background:rgba(255,255,255,.88)}
