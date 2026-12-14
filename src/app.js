@@ -10,20 +10,16 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const FORMAS = {dinheiro:'Dinheiro', pix:'Pix', credito:'Crédito', debito:'Débito'};
 
 /* ===== Estado e persistência ===== */
-const KEY = 'sorveteria-pdv-v1';
+const KEY = 'sorveteria-pdv-v2';
 const seed = () => ({
   produtos: [
-    {id:uid(), cat:'Sorvetes', nome:'Casquinha 1 bola', preco:600, tipo:'sabores', sabores:1},
-    {id:uid(), cat:'Sorvetes', nome:'Casquinha 2 bolas', preco:1000, tipo:'sabores', sabores:2},
-    {id:uid(), cat:'Sorvetes', nome:'Copo pequeno (2 bolas)', preco:1200, tipo:'sabores', sabores:2},
-    {id:uid(), cat:'Sorvetes', nome:'Copo grande (3 bolas)', preco:1600, tipo:'sabores', sabores:3},
-    {id:uid(), cat:'Sorvetes', nome:'Milkshake 300 ml', preco:1600, tipo:'sabores', sabores:1},
-    {id:uid(), cat:'Açaí', nome:'Açaí por kg', preco:4990, tipo:'peso'},
-    {id:uid(), cat:'Outros', nome:'Picolé', preco:500, tipo:'un'},
-    {id:uid(), cat:'Outros', nome:'Água', preco:400, tipo:'un'},
-    {id:uid(), cat:'Outros', nome:'Cobertura extra', preco:200, tipo:'un'},
+    {id:uid(), cat:'Copos', nome:'Copo 300 ml', preco:2500, tipo:'complementos', max:3},
+    {id:uid(), cat:'Copos', nome:'Copo 400 ml', preco:3000, tipo:'complementos', max:3},
+    {id:uid(), cat:'Especiais', nome:'Barca', preco:6000, tipo:'complementos', max:4},
+    {id:uid(), cat:'Especiais', nome:'Roleta', preco:6000, tipo:'complementos', max:4},
   ],
-  sabores: ['Chocolate','Morango','Creme','Flocos','Napolitano','Limão','Maracujá','Doce de leite'].map(n => ({id:uid(), nome:n, ativo:true})),
+  sabores: [],
+  complementos: ['Amendoim','Confete (M&M\'s)','Granola','Bis','Negresco','Paçoca','Ovomaltine','Leite em pó','Creme de morango','Creme de leitinho','Creme de bombom','Morango','Banana','Uva','Mousse de maracujá','Mousse de morango','Nutella','Brigadeiro','Doce de leite','Leite condensado'].map(n => ({id:uid(), nome:n, ativo:true})),
   vendas: [], caixas: [], caixa: null
 });
 let S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { return seed(); } })();
@@ -105,6 +101,20 @@ function addProduto(p) {
       g.oninput = () => m.querySelector('#v').textContent = brl(Math.round(p.preco * (+g.value || 0) / 1000));
       m.querySelector('#c').onclick = fechar;
       m.querySelector('#ok').onclick = () => { const gr = +g.value; if (!gr) return; fechar(); cart.push({key: uid(), pid: p.id, nome: p.nome, unit: Math.round(p.preco * gr / 1000), qtd: 1, gramas: gr, detalhe: gr + ' g'}); render(); };
+    });
+  }
+  if (p.tipo === 'complementos') {
+    const sel = [];
+    return modal(`<h2>${esc(p.nome)}</h2><p class="muted">Escolha até ${p.max} complemento${p.max > 1 ? 's' : ''} (<span id="cnt">0</span>/${p.max})</p>
+      <div class="sabores">${S.complementos.filter(c => c.ativo).map(c => `<button data-c="${esc(c.nome)}">${esc(c.nome)}</button>`).join('')}</div>
+      <div class="row"><button class="btn sec" id="c">Cancelar</button><button class="btn" id="ok">Adicionar</button></div>`, m => {
+      m.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+        const n = b.dataset.c, i = sel.indexOf(n);
+        if (i >= 0) sel.splice(i, 1); else if (sel.length < p.max) sel.push(n); else return;
+        b.classList.toggle('on', i < 0); m.querySelector('#cnt').textContent = sel.length;
+      });
+      m.querySelector('#c').onclick = fechar;
+      m.querySelector('#ok').onclick = () => { fechar(); pushLinha(p, {detalhe: sel.length ? sel.join(', ') : 'sem complementos', sel: sel.join('|')}); };
     });
   }
   // sabores
@@ -212,12 +222,19 @@ function telaVendas() {
 
 /* ===== Cardápio ===== */
 function telaCardapio() {
-  const tipos = {un: 'Unidade', peso: 'Por peso (kg)', sabores: 'Com sabores'};
+  const tipos = {un: 'Unidade', peso: 'Por peso (kg)', sabores: 'Com sabores', complementos: 'Com complementos'};
   $('#app').innerHTML = `<div class="card" style="margin-bottom:14px"><div class="h2"><h2>Produtos</h2><button class="btn" id="np">+ Novo produto</button></div>
-  <table><tr><th>Produto</th><th>Categoria</th><th>Tipo</th><th class="r">Preço</th><th></th></tr>${S.produtos.map(p => `<tr><td>${esc(p.nome)}</td><td>${esc(p.cat)}</td><td>${tipos[p.tipo]}${p.tipo === 'sabores' ? ' (' + p.sabores + ')' : ''}</td><td class="r">${brl(p.preco)}</td><td class="r"><button class="btn sec" data-e="${p.id}">Editar</button></td></tr>`).join('')}</table></div>
+  <table><tr><th>Produto</th><th>Categoria</th><th>Tipo</th><th class="r">Preço</th><th></th></tr>${S.produtos.map(p => `<tr><td>${esc(p.nome)}</td><td>${esc(p.cat)}</td><td>${tipos[p.tipo]}${p.tipo === 'sabores' ? ' (' + p.sabores + ')' : ''}${p.tipo === 'complementos' ? ' (até ' + p.max + ')' : ''}</td><td class="r">${brl(p.preco)}</td><td class="r"><button class="btn sec" data-e="${p.id}">Editar</button></td></tr>`).join('')}</table></div>
+  <div class="card" style="margin-bottom:14px"><div class="h2"><h2>Complementos</h2><button class="btn" id="nc">+ Novo complemento</button></div>
+  <div class="grid">${S.complementos.map(c => `<button class="prod" data-cp="${c.id}" style="min-height:auto"><span class="n ${c.ativo ? '' : 'cancel'}">${esc(c.nome)}</span><small>${c.ativo ? 'Disponível' : 'Em falta'} — tocar para alternar</small></button>`).join('')}</div></div>
   <div class="card"><div class="h2"><h2>Sabores</h2><button class="btn" id="ns">+ Novo sabor</button></div>
   <div class="grid">${S.sabores.map(s => `<button class="prod" data-s="${s.id}" style="min-height:auto"><span class="n ${s.ativo ? '' : 'cancel'}">${esc(s.nome)}</span><small>${s.ativo ? 'Disponível' : 'Em falta'} — tocar para alternar</small></button>`).join('')}</div></div>`;
   $('#np').onclick = () => prodModal();
+  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { const c = S.complementos.find(x => x.id === b.dataset.cp); c.ativo = !c.ativo; save(); render(); });
+  $('#nc').onclick = () => modal(`<h2>Novo complemento</h2><input id="n" placeholder="Nome do complemento" autofocus><div class="row" style="margin-top:14px"><button class="btn sec" id="c">Cancelar</button><button class="btn" id="ok">Salvar</button></div>`, m => {
+    m.querySelector('#c').onclick = fechar;
+    m.querySelector('#ok').onclick = () => { const n = m.querySelector('#n').value.trim(); if (!n) return; S.complementos.push({id: uid(), nome: n, ativo: true}); save(); fechar(); render(); };
+  });
   document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => prodModal(S.produtos.find(p => p.id === b.dataset.e)));
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const s = S.sabores.find(x => x.id === b.dataset.s); s.ativo = !s.ativo; save(); render(); });
   $('#ns').onclick = () => modal(`<h2>Novo sabor</h2><input id="n" placeholder="Nome do sabor" autofocus><div class="row" style="margin-top:14px"><button class="btn sec" id="c">Cancelar</button><button class="btn" id="ok">Salvar</button></div>`, m => {
@@ -229,17 +246,17 @@ function prodModal(p) {
   const novo = !p; p = p || {id: uid(), cat: 'Sorvetes', nome: '', preco: 0, tipo: 'un', sabores: 1};
   modal(`<h2>${novo ? 'Novo produto' : 'Editar produto'}</h2>
   <label>Nome</label><input id="n" value="${esc(p.nome)}"><label>Categoria</label><input id="ca" value="${esc(p.cat)}">
-  <label>Tipo</label><select id="t"><option value="un">Unidade</option><option value="peso">Por peso (preço por kg)</option><option value="sabores">Com escolha de sabores</option></select>
-  <div id="qs"><label>Quantidade de sabores</label><input id="q" type="number" min="1" value="${p.sabores || 1}"></div>
+  <label>Tipo</label><select id="t"><option value="un">Unidade</option><option value="peso">Por peso (preço por kg)</option><option value="sabores">Com escolha de sabores</option><option value="complementos">Com complementos (até N)</option></select>
+  <div id="qs"><label id="ql">Quantidade</label><input id="q" type="number" min="1" value="${p.tipo === 'complementos' ? p.max : p.sabores || 1}"></div>
   <label>Preço (R$)</label><input id="pr" inputmode="decimal" value="${(p.preco / 100).toFixed(2).replace('.', ',')}">
   <div class="row" style="margin-top:14px">${novo ? '' : '<button class="btn red" id="del">Excluir</button>'}<button class="btn sec" id="c">Cancelar</button><button class="btn" id="ok">Salvar</button></div>`, m => {
     const t = m.querySelector('#t'); t.value = p.tipo;
-    const tg = () => m.querySelector('#qs').style.display = t.value === 'sabores' ? '' : 'none'; t.onchange = tg; tg();
+    const tg = () => { m.querySelector('#qs').style.display = ['sabores','complementos'].includes(t.value) ? '' : 'none'; m.querySelector('#ql').textContent = t.value === 'complementos' ? 'Máximo de complementos' : 'Quantidade de sabores'; }; t.onchange = tg; tg();
     m.querySelector('#c').onclick = fechar;
     const d = m.querySelector('#del'); if (d) d.onclick = () => { S.produtos = S.produtos.filter(x => x.id !== p.id); save(); fechar(); render(); };
     m.querySelector('#ok').onclick = () => {
       const n = m.querySelector('#n').value.trim(); if (!n) return;
-      Object.assign(p, {nome: n, cat: m.querySelector('#ca').value.trim() || 'Outros', tipo: t.value, preco: parseMoney(m.querySelector('#pr').value), sabores: Math.max(1, +m.querySelector('#q').value || 1)});
+      Object.assign(p, {nome: n, cat: m.querySelector('#ca').value.trim() || 'Outros', tipo: t.value, preco: parseMoney(m.querySelector('#pr').value), sabores: Math.max(1, +m.querySelector('#q').value || 1), max: Math.max(1, +m.querySelector('#q').value || 1)});
       if (novo) S.produtos.push(p); save(); fechar(); render();
     };
   });

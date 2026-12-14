@@ -9,7 +9,8 @@ Programa de gestão da **Sorveteria Sartori** (pequena sorveteria). Projeto inde
 - Não há distinção entre dono e funcionário: quem cobre o dono no dia é o **responsável do caixa** e tem acesso a tudo. O nome dele é informado ao abrir o caixa.
 - Só é possível vender com o **caixa aberto**.
 - Formas de pagamento: dinheiro (com troco), Pix, cartão de crédito, cartão de débito.
-- Produtos podem ser: unidade, por peso (açaí/kg) ou com escolha de sabores (ex.: casquinha de 2 bolas).
+- Produtos podem ser: unidade, por peso (kg), com escolha de sabores ou **com complementos (até N)**.
+- Cardápio real (do dono): Copo 300 ml R$ 25,00 e Copo 400 ml R$ 30,00 (até 3 complementos); Barca R$ 60,00 e Roleta R$ 60,00 (4 adicionais). 20 complementos disponíveis, todos sem custo extra até o limite. Preço de complemento além do limite: **a definir**. Escolher menos que o limite é permitido.
 - Valores guardados em **centavos** (inteiros) para evitar erro de arredondamento.
 
 ## Roadmap
