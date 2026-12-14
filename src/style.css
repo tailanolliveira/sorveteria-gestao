@@ -71,3 +71,15 @@ body::before{content:"";position:fixed;inset:0;background:url("../logo.png") cen
 .top,main{position:relative;z-index:1}
 .top{position:sticky}
 .card,.prod,.kpi{background:rgba(255,255,255,.88)}
+/* Celular: cabeçalho compacto, menu em uma linha, sem ficar fixo */
+@media(max-width:700px){
+  .top{position:relative;gap:6px 10px;padding:8px 12px}
+  .brand{font-size:18px}.brand img{width:36px;height:36px}
+  nav{order:2;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:4px;-webkit-overflow-scrolling:touch}
+  nav button{white-space:nowrap;padding:7px 12px;font-size:15px}
+  .status{order:3;flex:0 0 100%;font-size:12px}
+  main{padding:12px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi b{font-size:19px}
+  table{font-size:13px}
+}
